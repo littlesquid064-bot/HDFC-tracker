@@ -1,5 +1,6 @@
 import React from 'react';
 import { Layers, Clock, AlertTriangle, CheckCircle, PauseCircle, HelpCircle, Calendar, ShieldAlert } from 'lucide-react';
+import { calculateProgressFromCounts } from '../sheetMapping';
 
 export default function SummaryCards({ counts, activeFilter, onSelectFilter, filterPreset, onSelectPreset }) {
   const cards = [
@@ -55,7 +56,9 @@ export default function SummaryCards({ counts, activeFilter, onSelectFilter, fil
 
   const total = counts.total || 0;
   const completed = counts['Completed'] || 0;
-  const completionPct = total > 0 ? Math.round((completed / total) * 100) : 0;
+  const inProgress = counts['In Progress'] || 0;
+  const ongoing = counts['Ongoing'] || 0;
+  const progressPct = calculateProgressFromCounts(counts);
 
   return (
     <div>
@@ -94,9 +97,9 @@ export default function SummaryCards({ counts, activeFilter, onSelectFilter, fil
               <span style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-main)' }}>
                 Career HUB Launch Readiness
               </span>
-              {/* <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                {completed} of {total} milestone deliverables completed
-              </div> */}
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                {completed} completed &bull; {inProgress + ongoing} active across {total} deliverables
+              </div>
             </div>
           </div>
         </div>
@@ -127,22 +130,15 @@ export default function SummaryCards({ counts, activeFilter, onSelectFilter, fil
         </div>
 
         {/* Progress Track */}
-        <div className="progress-track">
-          {/* <div
-            className="progress-fill"
-            style={{ width: `${completionPct}%` }}
-          /> */}
+        <div className="progress-track" title={`Weighted Progress: ${progressPct}% (Completed: 100%, Ongoing: 70%, In Progress: 50%, On Hold: 20%)`}>
           <div
             className="progress-fill"
-            style={{ width: `${23}%` }}
+            style={{ width: `${progressPct}%` }}
           />
         </div>
 
-        {/* <div className="progress-badge">
-          {completionPct}% Complete
-        </div> */}
         <div className="progress-badge">
-          23% Complete
+          {progressPct}% Progress
         </div>
       </div>
     </div>

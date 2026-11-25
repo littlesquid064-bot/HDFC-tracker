@@ -3,6 +3,36 @@
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 export const STATUSES = ['Not Started', 'In Progress', 'Ongoing', 'Completed', 'On Hold'];
 
+// Step-by-step progress weight contributed by each status
+export const STATUS_WEIGHTS = {
+  'Completed': 1.0,      // 100% complete
+  'Ongoing': 0.7,        // 70% recurring / active delivery
+  'In Progress': 0.5,    // 50% actively underway
+  'On Hold': 0.2,        // 20% initiated but on hold
+  'Not Started': 0.0     // 0%
+};
+
+export function calculateProgress(items = []) {
+  if (!items || items.length === 0) return 0;
+  const totalScore = items.reduce((acc, item) => {
+    const s = item.status || 'Not Started';
+    const w = STATUS_WEIGHTS[s] !== undefined ? STATUS_WEIGHTS[s] : 0;
+    return acc + w;
+  }, 0);
+  return Math.min(100, Math.round((totalScore / items.length) * 100));
+}
+
+export function calculateProgressFromCounts(counts = {}) {
+  const total = counts.total || 0;
+  if (total === 0) return 0;
+  const score = 
+    ((counts['Completed'] || 0) * (STATUS_WEIGHTS['Completed'] || 1.0)) +
+    ((counts['Ongoing'] || 0) * (STATUS_WEIGHTS['Ongoing'] || 0.7)) +
+    ((counts['In Progress'] || 0) * (STATUS_WEIGHTS['In Progress'] || 0.5)) +
+    ((counts['On Hold'] || 0) * (STATUS_WEIGHTS['On Hold'] || 0.2));
+  return Math.min(100, Math.round((score / total) * 100));
+}
+
 // header text (lower-case, trimmed) -> item field
 const HEADER_FIELDS = {
   'ref': 'ref',

@@ -1,5 +1,6 @@
 import React from 'react';
 import SummaryCards from './SummaryCards';
+import { STATUS_WEIGHTS } from '../sheetMapping';
 import { 
   ArrowRight, 
   History, 
@@ -41,11 +42,14 @@ export default function DashboardView({
   items.forEach((item) => {
     const m = item.milestone || 'General';
     if (!milestonesMap[m]) {
-      milestonesMap[m] = { name: m, total: 0, completed: 0, inProgress: 0, notStarted: 0 };
+      milestonesMap[m] = { name: m, total: 0, completed: 0, inProgress: 0, ongoing: 0, onHold: 0, notStarted: 0 };
     }
     milestonesMap[m].total++;
-    if (item.status === 'Completed') milestonesMap[m].completed++;
-    else if (item.status === 'In Progress' || item.status === 'Ongoing') milestonesMap[m].inProgress++;
+    const s = item.status || 'Not Started';
+    if (s === 'Completed') milestonesMap[m].completed++;
+    else if (s === 'Ongoing') milestonesMap[m].ongoing++;
+    else if (s === 'In Progress') milestonesMap[m].inProgress++;
+    else if (s === 'On Hold') milestonesMap[m].onHold++;
     else milestonesMap[m].notStarted++;
   });
 
@@ -158,7 +162,12 @@ export default function DashboardView({
 
             <div className="dashboard-milestone-list">
               {milestoneList.map((m) => {
-                const pct = m.total > 0 ? Math.round((m.completed / m.total) * 100) : 0;
+                const milestoneScore = 
+                  (m.completed * (STATUS_WEIGHTS['Completed'] || 1.0)) +
+                  (m.ongoing * (STATUS_WEIGHTS['Ongoing'] || 0.7)) +
+                  (m.inProgress * (STATUS_WEIGHTS['In Progress'] || 0.5)) +
+                  (m.onHold * (STATUS_WEIGHTS['On Hold'] || 0.2));
+                const pct = m.total > 0 ? Math.min(100, Math.round((milestoneScore / m.total) * 100)) : 0;
                 return (
                   <div 
                     key={m.name} 
@@ -174,7 +183,7 @@ export default function DashboardView({
                       <div className="dashboard-milestone-meta">
                         <span>{m.completed}/{m.total} completed</span>
                         <span>&bull;</span>
-                        <span>{m.inProgress} active</span>
+                        <span>{m.inProgress + m.ongoing} active</span>
                       </div>
                     </div>
                     <div className="dashboard-milestone-pct-wrap">

@@ -1,5 +1,6 @@
 import React from 'react';
 import { CheckCircle, AlertTriangle, Clock, Layers, ArrowUpRight } from 'lucide-react';
+import { STATUS_WEIGHTS } from '../sheetMapping';
 
 export default function MilestoneMatrix({ items, onSelectMilestone }) {
   // Aggregate items by milestone
@@ -13,6 +14,7 @@ export default function MilestoneMatrix({ items, onSelectMilestone }) {
         total: 0,
         completed: 0,
         inProgress: 0,
+        ongoing: 0,
         notStarted: 0,
         onHold: 0,
         leadCount: 0,
@@ -22,7 +24,8 @@ export default function MilestoneMatrix({ items, onSelectMilestone }) {
     milestonesMap[m].total++;
     const s = item.status || 'Not Started';
     if (s === 'Completed') milestonesMap[m].completed++;
-    else if (s === 'In Progress' || s === 'Ongoing') milestonesMap[m].inProgress++;
+    else if (s === 'Ongoing') milestonesMap[m].ongoing++;
+    else if (s === 'In Progress') milestonesMap[m].inProgress++;
     else if (s === 'On Hold') milestonesMap[m].onHold++;
     else milestonesMap[m].notStarted++;
 
@@ -36,7 +39,12 @@ export default function MilestoneMatrix({ items, onSelectMilestone }) {
     <div className="matrix-wrapper">
       <div className="matrix-grid">
         {milestoneList.map((m) => {
-          const pct = m.total > 0 ? Math.round((m.completed / m.total) * 100) : 0;
+          const milestoneScore = 
+            (m.completed * (STATUS_WEIGHTS['Completed'] || 1.0)) +
+            (m.ongoing * (STATUS_WEIGHTS['Ongoing'] || 0.7)) +
+            (m.inProgress * (STATUS_WEIGHTS['In Progress'] || 0.5)) +
+            (m.onHold * (STATUS_WEIGHTS['On Hold'] || 0.2));
+          const pct = m.total > 0 ? Math.min(100, Math.round((milestoneScore / m.total) * 100)) : 0;
           let healthColor = 'var(--status-inprogress-text)';
           if (pct === 100) healthColor = 'var(--status-completed-text)';
           else if (m.onHold > 0) healthColor = 'var(--status-onhold-text)';

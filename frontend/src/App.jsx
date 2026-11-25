@@ -13,6 +13,7 @@ import AddActivityModal from './components/AddActivityModal';
 import ExcelUploadModal from './components/ExcelUploadModal';
 import Toast from './components/Toast';
 import { api } from './api';
+import { calculateProgress } from './sheetMapping';
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -354,7 +355,7 @@ export default function App() {
   }, [items]);
 
   const completionPct = items.length > 0
-    ? Math.round(((counts['Completed'] || 0) / items.length) * 100)
+    ? calculateProgress(items)
     : 0;
 
   // Filtered Activities
