@@ -1,5 +1,6 @@
 import React from 'react';
 import { Search, X, LayoutList, Kanban, Plus, SlidersHorizontal } from 'lucide-react';
+import { getMilestoneDisplayNameMap } from '../sheetMapping';
 
 export default function FilterBar({
   search,
@@ -22,6 +23,8 @@ export default function FilterBar({
   columnsCount = 8
 }) {
   const hasActiveFilters = search || selectedMilestone || selectedRole || filterPreset;
+  const milestoneDisplayNames = getMilestoneDisplayNameMap(milestones);
+  const orderedMilestones = Array.from(milestoneDisplayNames.keys());
 
   const presets = [
     { id: '', label: 'All' },
@@ -102,9 +105,11 @@ export default function FilterBar({
             onChange={(e) => setSelectedMilestone(e.target.value)}
           >
             <option value="">All Milestones ({milestones.length})</option>
-            {milestones.map((m) => (
+            {orderedMilestones.map((m) => (
               <option key={m} value={m}>
-                {m.length > 40 ? `${m.substring(0, 40)}...` : m}
+                {milestoneDisplayNames.get(m).length > 40
+                  ? `${milestoneDisplayNames.get(m).substring(0, 40)}...`
+                  : milestoneDisplayNames.get(m)}
               </option>
             ))}
           </select>

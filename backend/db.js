@@ -423,26 +423,74 @@ class DataStore {
     if (index === -1) return null;
 
     const current = this.items[index];
+    const nextRef = updates.ref === undefined ? current.ref : String(updates.ref).trim();
+    if (!nextRef) {
+      const error = new Error('Deliverable reference is required');
+      error.code = 'INVALID_REF';
+      throw error;
+    }
+    if (this.items.some((item, itemIndex) => itemIndex !== index && item.ref === nextRef)) {
+      const error = new Error(`Item with ref "${nextRef}" already exists`);
+      error.code = 'DUPLICATE_REF';
+      throw error;
+    }
+
     const updated = {
       ...current,
       ...updates,
-      ref: current.ref,
+      ref: nextRef,
       updatedAt: new Date().toISOString()
     };
 
+    if (nextRef !== current.ref) {
+      this.activityLogs = this.activityLogs.map(log =>
+        log.ref === current.ref ? { ...log, ref: nextRef } : log
+      );
+    }
+
     if (updates.status === 'Completed' && !updated.actual_completion) {
       updated.actual_completion = new Date().toISOString().split('T')[0];
+    } else if (updates.status && updates.status !== 'Completed') {
+      updated.actual_completion = '';
     }
 
     const logAuthor = updates.partner_owner || current.partner_owner || author;
     let recordedChange = false;
 
+    // 0. Reference and title changes
+    if (nextRef !== current.ref) {
+      this.recordActivity({
+        ref: updated.ref,
+        milestone: updated.milestone,
+        activity: updated.activity,
+        author: logAuthor,
+        field: 'ref',
+        oldValue: current.ref,
+        newValue: updated.ref,
+        action: 'ref_changed'
+      });
+      recordedChange = true;
+    }
+    if (updates.activity !== undefined && updates.activity !== current.activity) {
+      this.recordActivity({
+        ref: updated.ref,
+        milestone: updated.milestone,
+        activity: updated.activity,
+        author: logAuthor,
+        field: 'title',
+        oldValue: current.activity || '',
+        newValue: updated.activity,
+        action: 'title_changed'
+      });
+      recordedChange = true;
+    }
+
     // 1. Status Change
     if (updates.status && updates.status !== current.status) {
       this.recordActivity({
-        ref: current.ref,
-        milestone: current.milestone,
-        activity: current.activity,
+        ref: updated.ref,
+        milestone: updated.milestone,
+        activity: updated.activity,
         author: logAuthor,
         field: 'status',
         oldValue: current.status || 'Not Started',
@@ -456,9 +504,9 @@ class DataStore {
     // 2. Remarks Update
     if (updates.remarks !== undefined && updates.remarks !== (current.remarks || '')) {
       this.recordActivity({
-        ref: current.ref,
-        milestone: current.milestone,
-        activity: current.activity,
+        ref: updated.ref,
+        milestone: updated.milestone,
+        activity: updated.activity,
         author: logAuthor,
         field: 'remarks',
         oldValue: (current.remarks || '').substring(0, 50),
@@ -472,9 +520,9 @@ class DataStore {
     // 3. Partner / Owner Reassignment
     if (updates.partner_owner !== undefined && updates.partner_owner !== (current.partner_owner || '')) {
       this.recordActivity({
-        ref: current.ref,
-        milestone: current.milestone,
-        activity: current.activity,
+        ref: updated.ref,
+        milestone: updated.milestone,
+        activity: updated.activity,
         author: logAuthor,
         field: 'owner',
         oldValue: current.partner_owner || 'Unassigned',
@@ -486,11 +534,11 @@ class DataStore {
     }
 
     // 4. Timeline / Dates Change
-    if ((updates.start && updates.start !== current.start) || (updates.end && updates.end !== current.end)) {
+    if ((updates.start !== undefined && updates.start !== current.start) || (updates.end !== undefined && updates.end !== current.end)) {
       this.recordActivity({
-        ref: current.ref,
-        milestone: current.milestone,
-        activity: current.activity,
+        ref: updated.ref,
+        milestone: updated.milestone,
+        activity: updated.activity,
         author: logAuthor,
         field: 'timeline',
         oldValue: `${current.start || ''} to ${current.end || ''}`,
@@ -504,9 +552,9 @@ class DataStore {
     // 5. Fallback if other fields changed
     if (!recordedChange) {
       this.recordActivity({
-        ref: current.ref,
-        milestone: current.milestone,
-        activity: current.activity,
+        ref: updated.ref,
+        milestone: updated.milestone,
+        activity: updated.activity,
         author: logAuthor,
         field: 'details',
         oldValue: '',

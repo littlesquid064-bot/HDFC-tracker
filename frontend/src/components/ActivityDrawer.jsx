@@ -13,6 +13,10 @@ export default function ActivityDrawer({
 }) {
   const [status, setStatus] = useState('');
   const [remarks, setRemarks] = useState('');
+  const [activityTitle, setActivityTitle] = useState('');
+  const [activityRef, setActivityRef] = useState('');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [actualCompletion, setActualCompletion] = useState('');
   const [owner, setOwner] = useState('');
   const [actual, setActual] = useState('');
@@ -35,6 +39,10 @@ export default function ActivityDrawer({
     if (item) {
       setStatus(item.status || 'Not Started');
       setRemarks(item.remarks || '');
+      setActivityTitle(item.activity || '');
+      setActivityRef(item.ref || '');
+      setStartDate(item.start || '');
+      setEndDate(item.end || '');
       setActualCompletion(item.actual_completion || '');
       setOwner(item.partner_owner || '');
       setActual(item.actual || '');
@@ -54,6 +62,7 @@ export default function ActivityDrawer({
 
   const handleSave = async (e) => {
     if (e) e.preventDefault();
+    if (invalidTimeline) return;
     setIsSaving(true);
 
     let finalRemarks = remarks;
@@ -64,10 +73,14 @@ export default function ActivityDrawer({
         : `[${ts}] ${newComment.trim()}`;
     }
 
-    await onSave(item.ref, {
+    const saved = await onSave(item.ref, {
+      ref: activityRef.trim(),
+      activity: activityTitle.trim(),
+      start: startDate,
+      end: endDate,
       status,
       remarks: finalRemarks,
-      actual_completion: actualCompletion,
+      actual_completion: status === 'Completed' ? actualCompletion : '',
       partner_owner: owner,
       actual,
       hdfc_owner: hdfcOwner,
@@ -75,16 +88,17 @@ export default function ActivityDrawer({
     });
 
     setIsSaving(false);
+    if (saved === false) return;
     onClose();
   };
 
   const handleQuickStatus = async (newSts) => {
     setStatus(newSts);
-    let finalActual = actualCompletion;
+    let finalActual = newSts === 'Completed' ? actualCompletion : '';
     if (newSts === 'Completed' && !finalActual) {
       finalActual = new Date().toISOString().split('T')[0];
-      setActualCompletion(finalActual);
     }
+    setActualCompletion(finalActual);
     await onSave(item.ref, {
       status: newSts,
       actual_completion: finalActual
@@ -92,6 +106,7 @@ export default function ActivityDrawer({
   };
 
   const isOverdue = item.end && item.end < new Date().toISOString().split('T')[0] && item.status !== 'Completed';
+  const invalidTimeline = startDate && endDate && startDate > endDate;
 
   return (
     <div className="drawer-overlay" onClick={onClose}>
@@ -157,8 +172,33 @@ export default function ActivityDrawer({
         <div className="drawer-body">
           {activeTab === 'update' ? (
             <form onSubmit={handleSave}>
-              {/* Meta Grid */}
               <div className="drawer-meta-grid">
+                <div>
+                  <label className="form-label">Deliverable Number / Ref</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={activityRef}
+                    onChange={(e) => setActivityRef(e.target.value)}
+                    placeholder="e.g. 1.01"
+                    required
+                  />
+                </div>
+                <div style={{ gridColumn: '1 / -1' }}>
+                  <label className="form-label">Activity Title</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={activityTitle}
+                    onChange={(e) => setActivityTitle(e.target.value)}
+                    placeholder="Enter deliverable title"
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Meta Grid */}
+              <div className="drawer-meta-grid" style={{ marginTop: '0.85rem' }}>
                 <div>
                   <label className="form-label">
                     <User size={13} style={{ display: 'inline', marginRight: '4px' }} />
@@ -177,11 +217,35 @@ export default function ActivityDrawer({
                     <Calendar size={13} style={{ display: 'inline', marginRight: '4px' }} />
                     Planned Timeline
                   </label>
-                  <div style={{ fontSize: '0.85rem', padding: '0.55rem', background: 'var(--bg-subtle)', borderRadius: 'var(--radius-md)' }}>
-                    {item.start} &rarr; {item.end}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                    <div>
+                      <span style={{ display: 'block', fontSize: '0.68rem', color: 'var(--text-muted)', marginBottom: '3px' }}>Start</span>
+                      <input
+                        type="date"
+                        className="form-control"
+                        aria-label="Planned start date"
+                        value={startDate}
+                        onChange={(e) => setStartDate(e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <span style={{ display: 'block', fontSize: '0.68rem', color: 'var(--text-muted)', marginBottom: '3px' }}>End</span>
+                      <input
+                        type="date"
+                        className="form-control"
+                        aria-label="Planned end date"
+                        value={endDate}
+                        onChange={(e) => setEndDate(e.target.value)}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
+              {invalidTimeline && (
+                <div role="alert" style={{ color: 'var(--status-overdue-text)', fontSize: '0.75rem', marginTop: '6px' }}>
+                  Planned end date must be on or after the start date.
+                </div>
+              )}
 
               {/* Sub-Owner (Actual) and HDFC Owner Grid */}
               <div className="drawer-meta-grid" style={{ marginTop: '0.85rem' }}>
@@ -220,7 +284,15 @@ export default function ActivityDrawer({
                   <select
                     className="form-control"
                     value={status}
-                    onChange={(e) => setStatus(e.target.value)}
+                    onChange={(e) => {
+                      const nextStatus = e.target.value;
+                      setStatus(nextStatus);
+                      if (nextStatus === 'Completed') {
+                        if (!actualCompletion) setActualCompletion(new Date().toISOString().split('T')[0]);
+                      } else {
+                        setActualCompletion('');
+                      }
+                    }}
                   >
                     {STATUS_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>{opt}</option>
@@ -233,6 +305,7 @@ export default function ActivityDrawer({
                     type="date"
                     className="form-control"
                     value={actualCompletion}
+                    disabled={status !== 'Completed'}
                     onChange={(e) => setActualCompletion(e.target.value)}
                   />
                 </div>
@@ -287,7 +360,7 @@ export default function ActivityDrawer({
                     value={newComment}
                     onChange={(e) => setNewComment(e.target.value)}
                   />
-                  <button type="submit" className="btn btn-primary" disabled={isSaving}>
+                  <button type="submit" className="btn btn-primary" disabled={isSaving || Boolean(invalidTimeline)}>
                     <Send size={14} />
                     <span>Post</span>
                   </button>
@@ -298,7 +371,7 @@ export default function ActivityDrawer({
                 <button type="button" className="btn btn-secondary" onClick={onClose} style={{ color: 'var(--text-main)' }}>
                   Cancel
                 </button>
-                <button type="submit" className="btn btn-primary" disabled={isSaving}>
+                <button type="submit" className="btn btn-primary" disabled={isSaving || Boolean(invalidTimeline)}>
                   {isSaving ? 'Saving...' : 'Save Changes'}
                 </button>
               </div>
@@ -339,6 +412,10 @@ export default function ActivityDrawer({
                         <span>
                           Adjusted timeline: <span style={{ textDecoration: 'line-through', opacity: 0.7 }}>{log.oldValue}</span> &rarr; <strong>{log.newValue}</strong>
                         </span>
+                      ) : log.field === 'title' ? (
+                        <span>Changed title from <strong>{log.oldValue || 'Untitled'}</strong> to <strong>{log.newValue}</strong></span>
+                      ) : log.field === 'ref' ? (
+                        <span>Changed deliverable number from <strong>{log.oldValue}</strong> to <strong>{log.newValue}</strong></span>
                       ) : (
                         <span>{log.newValue || log.action || 'Updated deliverable'}</span>
                       )}

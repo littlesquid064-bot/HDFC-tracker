@@ -1,6 +1,6 @@
 import React from 'react';
 import { CheckCircle, AlertTriangle, Clock, Layers, ArrowUpRight } from 'lucide-react';
-import { STATUS_WEIGHTS } from '../sheetMapping';
+import { STATUS_WEIGHTS, getMilestoneDisplayNameMap } from '../sheetMapping';
 
 export default function MilestoneMatrix({ items, onSelectMilestone }) {
   // Aggregate items by milestone
@@ -34,6 +34,7 @@ export default function MilestoneMatrix({ items, onSelectMilestone }) {
   });
 
   const milestoneList = Object.values(milestonesMap);
+  const milestoneDisplayNames = getMilestoneDisplayNameMap(milestoneList.map(m => m.name));
 
   return (
     <div className="matrix-wrapper">
@@ -56,7 +57,7 @@ export default function MilestoneMatrix({ items, onSelectMilestone }) {
               onClick={() => onSelectMilestone(m.name)}
             >
               <div className="matrix-card-header">
-                <span className="matrix-milestone-title">{m.name}</span>
+                <span className="matrix-milestone-title">{milestoneDisplayNames.get(m.name) || m.name}</span>
                 <span className="matrix-pct" style={{ color: healthColor }}>
                   {pct}%
                 </span>

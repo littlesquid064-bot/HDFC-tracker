@@ -191,6 +191,8 @@ export default function App() {
           const updated = { ...item, ...updates, updatedAt: new Date().toISOString() };
           if (updates.status === 'Completed' && !updated.actual_completion) {
             updated.actual_completion = new Date().toISOString().split('T')[0];
+          } else if (updates.status && updates.status !== 'Completed') {
+            updated.actual_completion = '';
           }
           return updated;
         }
@@ -198,11 +200,14 @@ export default function App() {
       }));
 
       const updated = await api.updateItem(ref, updates);
+      setItems(prev => prev.map(item =>
+        item.ref === ref || item.ref === updated.ref ? updated : item
+      ));
 
       // Update selected drawer item if currently open
       if (selectedItem && selectedItem.ref === ref) {
         setSelectedItem(updated);
-        const freshLogs = await api.getActivityLogs(40, ref);
+        const freshLogs = await api.getActivityLogs(40, updated.ref);
         setItemHistory(freshLogs);
       }
 
@@ -210,18 +215,20 @@ export default function App() {
       const freshAllLogs = await api.getActivityLogs(100);
       setActivityLogs(freshAllLogs);
 
-      const changeSummary = updates.status
-        ? `Status: ${updates.status}`
-        : updates.remarks
-          ? 'Remarks updated'
-          : updates.partner_owner
-            ? `Owner: ${updates.partner_owner}`
-            : 'Saved';
-      addToast(`Logged & Saved [${ref}]: ${changeSummary}`);
+      let changeSummary = 'Saved';
+      if (updates.ref && updates.ref !== ref) changeSummary = `Reference: ${ref} → ${updated.ref}`;
+      else if (updates.activity) changeSummary = 'Title updated';
+      else if (updates.status) changeSummary = `Status: ${updates.status}`;
+      else if (updates.start !== undefined || updates.end !== undefined) changeSummary = 'Timeline updated';
+      else if (updates.remarks) changeSummary = 'Remarks updated';
+      else if (updates.partner_owner) changeSummary = `Owner: ${updates.partner_owner}`;
+      addToast(`Logged & Saved [${updated.ref}]: ${changeSummary}`);
+      return true;
     } catch (err) {
       console.error('Failed to save activity:', err);
-      addToast(`Error saving activity [${ref}]`, 'error');
-      fetchData();
+      addToast(`Error saving activity [${ref}]: ${err.message}`, 'error');
+      await fetchData();
+      return false;
     }
   };
 

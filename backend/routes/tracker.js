@@ -131,6 +131,12 @@ router.put('/:ref', (req, res) => {
     }
     res.json({ success: true, message: 'Item updated successfully', data: updated });
   } catch (err) {
+    if (err.code === 'DUPLICATE_REF') {
+      return res.status(409).json({ success: false, error: err.message });
+    }
+    if (err.code === 'INVALID_REF') {
+      return res.status(400).json({ success: false, error: err.message });
+    }
     res.status(500).json({ success: false, error: err.message });
   }
 });

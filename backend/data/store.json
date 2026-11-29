@@ -9,9 +9,11 @@
     "hdfc_owner": "Myra",
     "start": "2026-10-19",
     "end": "2026-11-15",
-    "status": "In Progress",
-    "actual_completion": "",
-    "remarks": "Scope, commercials and SoW under active discussion with COE. Pending final sign-off. Will be led by Saira / Sanjeev"
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
+    "remarks": "Scope, commercials and SoW under active discussion with COE. Pending final sign-off. Will be led by Saira / Sanjeev",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T12:03:02.510Z"
   },
   {
     "ref": "01.02",
@@ -25,9 +27,9 @@
     "end": "2026-11-20",
     "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Legal agreement to follow finalization of SoW. NIIT legal + HDFC legal review required.",
+    "remarks": "Legal agreement to follow finalization of SoW. NIIT legal + HDFC legal review required.\n[29 Nov] Agreement reviewed and sent for signing to HDFC bank",
     "author": "Team Member",
-    "updatedAt": "2026-11-29T10:26:32.511Z"
+    "updatedAt": "2026-11-29T14:21:11.932Z"
   },
   {
     "ref": "01.03",
@@ -55,9 +57,11 @@
     "hdfc_owner": "Myra",
     "start": "2026-09-22",
     "end": "2026-11-30",
-    "status": "Ongoing",
-    "actual_completion": "",
-    "remarks": "Integrated workplan to be built post SoW sign-off. Will include tech, sourcing, learning and governance tracks."
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
+    "remarks": "Integrated workplan to be built post SoW sign-off. Will include tech, sourcing, learning and governance tracks.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:21:51.912Z"
   },
   {
     "ref": "01.05",
@@ -69,23 +73,11 @@
     "hdfc_owner": "Myra",
     "start": "2026-09-22",
     "end": "2027-01-10",
-    "status": "Ongoing",
-    "actual_completion": "",
-    "remarks": "Recurring: Mon/Wed/Fri cadence with COE. Start date post contract execution. Status will move to Ongoing once live."
-  },
-  {
-    "ref": "01.06",
-    "milestone": "01 · Partner Mobilisation & Governance",
-    "activity": "Feed weekly leadership update (Monday call) and alternate-day WhatsApp update (max 5 bullets)",
-    "niit_role": "Lead",
-    "partner_owner": "Saira / Sanjeev",
-    "actual": "Rashmi",
-    "hdfc_owner": "Myra",
-    "start": "2026-09-22",
-    "end": "2027-01-10",
-    "status": "Ongoing",
-    "actual_completion": "",
-    "remarks": "Weekly leadership update (Mon call) + alternate-day WhatsApp (max 5 bullets). Cadence to start post kick-off."
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
+    "remarks": "Recurring: Mon/Wed/Fri cadence with COE. Start date post contract execution. Status will move to Ongoing once live.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:22:12.730Z"
   },
   {
     "ref": "01.07",
@@ -97,9 +89,11 @@
     "hdfc_owner": "Myra",
     "start": "2026-09-22",
     "end": "2027-01-10",
-    "status": "Ongoing",
-    "actual_completion": "",
-    "remarks": "Daily/weekly readiness reports, risk log, issue tracker. Template to be shared with COE by Week 1 of go-live prep."
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
+    "remarks": "Daily/weekly readiness reports, risk log, issue tracker. Template to be shared with COE by Week 1 of go-live prep.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:23:02.307Z"
   },
   {
     "ref": "02.01",
@@ -111,9 +105,11 @@
     "hdfc_owner": "Myra",
     "start": "2026-09-22",
     "end": "2026-10-31",
-    "status": "In Progress",
-    "actual_completion": "",
-    "remarks": "Need clarity on mode - self paced VS Self paced + VIlT"
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
+    "remarks": "Need clarity on mode - self paced VS Self paced + VIlT",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:23:22.476Z"
   },
   {
     "ref": "02.02",
@@ -125,9 +121,11 @@
     "hdfc_owner": "Myra",
     "start": "2026-09-22",
     "end": "2026-11-15",
-    "status": "In Progress",
-    "actual_completion": "",
-    "remarks": "Ongoing discussion - hdfc to get back on which assessment , application form , Declarations etc"
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
+    "remarks": "Ongoing discussion - hdfc to get back on which assessment , application form , Declarations etc",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:59:19.610Z"
   },
   {
     "ref": "02.03",
@@ -140,8 +138,10 @@
     "start": "2026-09-22",
     "end": "2026-11-15",
     "status": "In Progress",
-    "actual_completion": "",
-    "remarks": "Ongoing discussion - hdfc to get back on which assessment , application form , Declarations etc"
+    "actual_completion": "2026-11-29",
+    "remarks": "Ongoing discussion - hdfc to get back on which assessment , application form , Declarations etc",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T15:13:37.353Z"
   },
   {
     "ref": "02.04",
@@ -153,123 +153,139 @@
     "hdfc_owner": "Myra",
     "start": "2026-09-22",
     "end": "2026-11-15",
-    "status": "Not Started",
+    "status": "Ongoing",
     "actual_completion": "",
-    "remarks": "Ongoing discussion - hdfc to get back on which assessment , application form , Declarations etc"
+    "remarks": "Ongoing discussion - hdfc to get back on which assessment , application form , Declarations etc",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:59:12.933Z"
   },
   {
     "ref": "03.01",
     "milestone": "03 · Content, Curriculum & Simulations",
     "activity": "Review existing NIIT and HDFC / L&D content; map to the 7 certifications and identify gaps, duplication, localisation and production needs",
     "niit_role": "Support",
-    "partner_owner": "Neha Basandani",
-    "actual": "Mukta",
+    "partner_owner": "sachin",
+    "actual": "Neha",
     "hdfc_owner": "Sabnam",
     "start": "2026-10-13",
     "end": "2026-10-31",
-    "status": "In Progress",
-    "actual_completion": "",
-    "remarks": "Content audit of existing NIIT + HDFC/L&D material. Gap analysis across 7 certifications. NIIT in Support role."
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
+    "remarks": "Content audit of existing NIIT + HDFC/L&D material. Gap analysis across 7 certifications. NIIT in Support role.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:25:14.764Z"
   },
   {
     "ref": "03.02",
     "milestone": "03 · Content, Curriculum & Simulations",
     "activity": "Define content framework, competency framework per role and learning objectives per role and stream; convert into module-level learning architecture",
     "niit_role": "Support",
-    "partner_owner": "Neha Basandani",
-    "actual": "Mukta",
+    "partner_owner": "Sachin",
+    "actual": "Neha",
     "hdfc_owner": "Sabnam",
     "start": "2026-10-13",
     "end": "2026-10-31",
     "status": "In Progress",
-    "actual_completion": "",
-    "remarks": "Competency and content framework per role. Dependency: blueprint (02.02) sign-off."
+    "actual_completion": "2026-11-29",
+    "remarks": "Competency and content framework per role. Dependency: blueprint (02.02) sign-off.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T15:13:42.019Z"
   },
   {
     "ref": "03.03",
     "milestone": "03 · Content, Curriculum & Simulations",
     "activity": "Custom module development: KYC, AML, Credit, Compliance, Risk; role-specific learning modules, scripts, facilitator guides and activities",
     "niit_role": "Lead",
-    "partner_owner": "Neha / Mukta",
-    "actual": "Neha / Mukta",
+    "partner_owner": "Sachin",
+    "actual": "Neha",
     "hdfc_owner": "Sabnam",
     "start": "2026-10-13",
     "end": "2026-11-30",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Custom module development (KYC, AML, Credit, Compliance, Risk). Phase 1: 100 modules; Phase 2: 300+ modules. NIIT Content team to lead."
+    "remarks": "Custom module development (KYC, AML, Credit, Compliance, Risk). Phase 1: 100 modules; Phase 2: 300+ modules. NIIT Content team to lead.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:25:57.242Z"
   },
   {
     "ref": "03.04",
     "milestone": "03 · Content, Curriculum & Simulations",
     "activity": "Curriculum integration / e-modules for all certifications",
     "niit_role": "Lead",
-    "partner_owner": "Mukta",
-    "actual": "Rashmi",
+    "partner_owner": "Sachin",
+    "actual": "neha",
     "hdfc_owner": "Sabnam",
     "start": "2026-10-13",
     "end": "2026-11-30",
     "status": "Not Started",
     "actual_completion": "",
-    "remarks": "E-module integration for all 7 certifications. Dependency: content framework (03.02) and module dev (03.03)."
+    "remarks": "E-module integration for all 7 certifications. Dependency: content framework (03.02) and module dev (03.03).",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:26:12.223Z"
   },
   {
     "ref": "03.05",
     "milestone": "03 · Content, Curriculum & Simulations",
     "activity": "Content QA before HDFC review and LMS loading: instructional, language, functional, accuracy and consistency checks; mobile-friendly, accessible and in agreed languages / formats",
     "niit_role": "Support",
-    "partner_owner": "Sanjeev/Saira",
-    "actual": "Neha / Mukta",
+    "partner_owner": "Sachin",
+    "actual": "Neha",
     "hdfc_owner": "Sabnam",
     "start": "2026-11-15",
     "end": "2026-12-15",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Content QA before HDFC review and LMS loading. QA checklist per batch — instructional, language, functional, accuracy checks."
+    "remarks": "Content QA before HDFC review and LMS loading. QA checklist per batch — instructional, language, functional, accuracy checks.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:51:52.026Z"
   },
   {
     "ref": "04.01",
     "milestone": "04 · Assessment, Proctoring & Certification",
     "activity": "Assessment architecture and design",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev Dhar",
-    "actual": "",
-    "hdfc_owner": "",
+    "partner_owner": "Sanjeev",
+    "actual": "Sukesh",
+    "hdfc_owner": "Sabnam",
     "start": "",
     "end": "",
-    "status": "Not Started",
-    "actual_completion": "",
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
     "remarks": "Assessment architecture and design doc. Dependency: competency framework (03.02). HDFC sign-off required before question bank build.",
     "author": "Team Member",
-    "updatedAt": "2026-11-29T09:41:21.803Z"
+    "updatedAt": "2026-11-29T14:27:49.684Z"
   },
   {
     "ref": "04.02",
     "milestone": "04 · Assessment, Proctoring & Certification",
     "activity": "Build assessment bank: MCQs, scenario-based questions, knowledge checks and milestone assessments with answer keys, rationales and difficulty levels",
     "niit_role": "Lead",
-    "partner_owner": "Neha",
-    "actual": "Mukta",
+    "partner_owner": "Sachin",
+    "actual": "Neha",
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-11-30",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "2000+ question bank: MCQs, scenario-based, knowledge checks. Calibration and difficulty-level tagging required."
+    "remarks": "2000+ question bank: MCQs, scenario-based, knowledge checks. Calibration and difficulty-level tagging required.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:56:36.147Z"
   },
   {
     "ref": "04.03",
     "milestone": "04 · Assessment, Proctoring & Certification",
     "activity": "Define scoring rubric, pass / fail thresholds, competency mapping and weightages; calibrate question difficulty and scoring logic",
     "niit_role": "Support",
-    "partner_owner": "Saira /Sanjeev",
-    "actual": "Neha/Mukta",
-    "hdfc_owner": "Nikita",
+    "partner_owner": "Sanjeev",
+    "actual": "Sukesh",
+    "hdfc_owner": "Myra",
     "start": "2026-11-15",
     "end": "2026-11-30",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Scoring rubric, pass/fail thresholds, competency mapping. NIIT in Support; HDFC COE to approve final thresholds."
+    "remarks": "Scoring rubric, pass/fail thresholds, competency mapping. NIIT in Support; HDFC COE to approve final thresholds.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:56:57.144Z"
   },
   {
     "ref": "04.04",
@@ -277,41 +293,47 @@
     "activity": "Configure remote AI proctoring with anti-cheating controls",
     "niit_role": "Lead",
     "partner_owner": "Saira /Sanjeev",
-    "actual": "TBD",
+    "actual": "Shweta",
     "hdfc_owner": "Nikita",
     "start": "2026-11-05",
     "end": "2026-11-30",
     "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Remote AI proctoring configuration with anti-cheating controls. Proctoring Partner to be identified and onboarded."
+    "remarks": "Remote AI proctoring configuration with anti-cheating controls. Proctoring Partner to be identified and onboarded.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:57:35.387Z"
   },
   {
     "ref": "04.05",
     "milestone": "04 · Assessment, Proctoring & Certification",
     "activity": "Configure quizzes, assessments, attempts, scoring and completion rules on LMS, with assessment checkpoints and end of programme",
     "niit_role": "Support",
-    "partner_owner": "Neha",
-    "actual": "Mukta",
-    "hdfc_owner": "Nikita",
-    "start": "2026-11-15",
-    "end": "2026-11-30",
-    "status": "Not Started",
-    "actual_completion": "",
-    "remarks": "LMS assessment configuration: quizzes, attempts, scoring, completion rules, checkpoints. Dependency: LMS setup (05.04)."
-  },
-  {
-    "ref": "04.06",
-    "milestone": "04 · Assessment, Proctoring & Certification",
-    "activity": "Design co-branded certification templates; configure blockchain-backed digital certificate, eligibility logic, completion validation and issuance (template sign-off)",
-    "niit_role": "Lead",
-    "partner_owner": "Saira /Sanjeev",
+    "partner_owner": "Sachin",
     "actual": "Neha",
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-11-30",
     "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Co-branded certificate templates; blockchain-backed digital certificate configuration. Template sign-off from HDFC Corp Comm required."
+    "remarks": "LMS assessment configuration: quizzes, attempts, scoring, completion rules, checkpoints. Dependency: LMS setup (05.04).",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:57:44.149Z"
+  },
+  {
+    "ref": "04.06",
+    "milestone": "04 · Assessment, Proctoring & Certification",
+    "activity": "Design co-branded certification templates; configure blockchain-backed digital certificate, eligibility logic, completion validation and issuance (template sign-off)",
+    "niit_role": "Lead",
+    "partner_owner": "Sanjeev",
+    "actual": "Sachin",
+    "hdfc_owner": "Nikita",
+    "start": "2026-11-15",
+    "end": "2026-11-30",
+    "status": "Not Started",
+    "actual_completion": "",
+    "remarks": "Co-branded certificate templates; blockchain-backed digital certificate configuration. Template sign-off from HDFC Corp Comm required.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:57:56.857Z"
   },
   {
     "ref": "05.01",
@@ -319,13 +341,15 @@
     "activity": "LMS Partner onboarding & SLA finalisation",
     "niit_role": "Support",
     "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Divyansh",
+    "actual": "Ruchi",
     "hdfc_owner": "Nikita",
     "start": "2026-10-13",
     "end": "2026-10-23",
     "status": "Completed",
     "actual_completion": "",
-    "remarks": "LMS Partner onboarding and SLA finalization. NIIT to support HDFC in Partner evaluation and contract execution."
+    "remarks": "LMS Partner onboarding and SLA finalization. NIIT to support HDFC in Partner evaluation and contract execution.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:32:37.023Z"
   },
   {
     "ref": "05.02",
@@ -333,111 +357,95 @@
     "activity": "Finalise functional / technical blueprint for microsite, LMS, assessments, reporting and integrations",
     "niit_role": "Lead",
     "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Divyansh",
+    "actual": "Ruchi",
     "hdfc_owner": "Nikita",
     "start": "2026-10-13",
     "end": "2026-10-23",
     "status": "Completed",
     "actual_completion": "",
-    "remarks": "Functional/technical blueprint for microsite, LMS, assessments, reporting and integrations. NIIT to lead."
+    "remarks": "Functional/technical blueprint for microsite, LMS, assessments, reporting and integrations. NIIT to lead.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:32:59.754Z"
   },
   {
     "ref": "05.03",
     "milestone": "05 · LMS, Technology & Integrations",
     "activity": "White-label HDFC Career Hub portal configuration (URL, branding, UI/UX); set up learner portal, programme shells, cohorts and role-based access control (intern / employee / admin / L&D)",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Divyansh",
+    "partner_owner": "VKS",
+    "actual": "Sanjeev",
     "hdfc_owner": "Nikita",
     "start": "2026-10-13",
     "end": "2026-11-20",
-    "status": "Ongoing",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "White-label HDFC Career Hub portal: URL, branding, UI/UX, learner portal, cohorts, RBAC. UAT sign-off required."
+    "remarks": "White-label HDFC Career Hub portal: URL, branding, UI/UX, learner portal, cohorts, RBAC. UAT sign-off required.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:52:11.517Z"
   },
   {
     "ref": "05.04",
     "milestone": "05 · LMS, Technology & Integrations",
     "activity": "Set up LMS learning paths: workflow design, sequencing, prerequisites, deadlines and completion rules; upload approved content, assessments, simulations and supporting resources with score sync",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Divyansh",
+    "partner_owner": "Sanjeev",
+    "actual": "Ruchi",
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-05",
-    "status": "Not Started",
-    "actual_completion": "",
-    "remarks": "LMS learning paths: sequencing, prerequisites, deadlines, content/assessment upload with score sync. Dependency: content approval."
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
+    "remarks": "LMS learning paths: sequencing, prerequisites, deadlines, content/assessment upload with score sync. Dependency: content approval.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:33:56.571Z"
   },
   {
     "ref": "05.05",
     "milestone": "05 · LMS, Technology & Integrations",
     "activity": "AI Simulation Lab: 3 Virtual certifications live in LXP; simulation modules assigned to correct stream and mode",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Divyansh",
+    "partner_owner": "Sachin",
+    "actual": "Samanta",
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-05",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "AI Simulation Lab: 3 virtual certifications live in LXP. Simulation modules to be assigned to correct stream and mode."
+    "remarks": "AI Simulation Lab: 3 virtual certifications live in LXP. Simulation modules to be assigned to correct stream and mode.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:52:17.927Z"
   },
   {
     "ref": "05.06",
     "milestone": "05 · LMS, Technology & Integrations",
     "activity": "Gamification engine setup: badges, leaderboards, learning streaks; ongoing leaderboard updates, badge issuance and milestone celebrations",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Divyansh",
+    "partner_owner": "Sachin",
+    "actual": "Nidhi ",
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-05",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Gamification: badges, leaderboards, streaks. Initial setup followed by ongoing updates. Cadence to start post platform launch."
+    "remarks": "Gamification: badges, leaderboards, streaks. Initial setup followed by ongoing updates. Cadence to start post platform launch.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:52:23.247Z"
   },
   {
     "ref": "05.07",
     "milestone": "05 · LMS, Technology & Integrations",
     "activity": "Configure learner / manager notifications for registration, deadlines, incomplete learning, assessments and certification",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Divyansh",
+    "partner_owner": "Sanjeev",
+    "actual": "Ruchi",
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-05",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Learner/manager notification configuration: registration, deadlines, incomplete learning, assessment, certification alerts."
-  },
-  {
-    "ref": "05.08",
-    "milestone": "05 · LMS, Technology & Integrations",
-    "activity": "HRMS / SAP / Core Banking system API integration, including transfer of Career Hub programme performance data to HRMS employee profile ???",
-    "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Divyansh",
-    "hdfc_owner": "Nikita",
-    "start": "",
-    "end": "",
-    "status": "On Hold",
-    "actual_completion": "",
-    "remarks": "HRMS/SAP/Core Banking API integration. Need API credentials and IT engagement from HDFC. Data transfer to employee profile on day of joining."
-  },
-  {
-    "ref": "05.09",
-    "milestone": "05 · LMS, Technology & Integrations",
-    "activity": "Flexcube CBS sandbox: HDFC IT engaged + build",
-    "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Divyansh",
-    "hdfc_owner": "Nikita",
-    "start": "",
-    "end": "",
-    "status": "On Hold",
-    "actual_completion": "",
-    "remarks": "Flexcube CBS sandbox: HDFC IT engagement required. Dependency: API spec and IT access from HDFC Bank."
+    "remarks": "Learner/manager notification configuration: registration, deadlines, incomplete learning, assessment, certification alerts.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:52:31.356Z"
   },
   {
     "ref": "05.10",
@@ -458,28 +466,32 @@
     "milestone": "05 · LMS, Technology & Integrations",
     "activity": "Mobile app configuration / responsive design testing",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Divyansh",
+    "partner_owner": "VKS",
+    "actual": "Shweta",
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-05",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Mobile app configuration and responsive design testing. Mobile QA pass required before go-live."
+    "remarks": "Mobile app configuration and responsive design testing. Mobile QA pass required before go-live.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:37:43.981Z"
   },
   {
     "ref": "05.12",
     "milestone": "05 · LMS, Technology & Integrations",
     "activity": "Pre-joining learning journey portal setup, with automatic assignment to batch enrolment-holders",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Divyansh",
+    "partner_owner": "Sanjeev ",
+    "actual": "Ruchi",
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-05",
     "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Pre-joining learning journey portal: auto-assignment to batch enrolment holders. Dependency: LMS learning paths (05.04)."
+    "remarks": "Pre-joining learning journey portal: auto-assignment to batch enrolment holders. Dependency: LMS learning paths (05.04).",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:38:07.232Z"
   },
   {
     "ref": "06.01",
@@ -487,55 +499,63 @@
     "activity": "Create site map, navigation, page hierarchy and conversion journey",
     "niit_role": "Lead",
     "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Avinash",
+    "actual": "Chandan",
     "hdfc_owner": "Nikita",
     "start": "2026-09-22",
     "end": "2026-11-15",
-    "status": "In Progress",
-    "actual_completion": "",
-    "remarks": "Site map, navigation, page hierarchy and conversion journey. NIIT to lead; HDFC COE review at each stage."
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
+    "remarks": "Site map, navigation, page hierarchy and conversion journey. NIIT to lead; HDFC COE review at each stage.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:38:40.219Z"
   },
   {
     "ref": "06.02",
     "milestone": "06 · Microsite & Career Hub Page",
     "activity": "Design mobile-first UI/UX: programme cards, comparisons, rankings / recognition elements, FAQs and clear CTAs",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Avinash",
+    "partner_owner": "Sanjeev /Saira",
+    "actual": "Chandan / Ruchi",
     "hdfc_owner": "Nikita",
     "start": "2026-11-11",
     "end": "2026-11-20",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Mobile-first UI/UX design: programme cards, comparisons, rankings, FAQs, CTAs. Design to be approved by HDFC Corp Comm."
+    "remarks": "Mobile-first UI/UX design: programme cards, comparisons, rankings, FAQs, CTAs. Design to be approved by HDFC Corp Comm.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:39:12.823Z"
   },
   {
     "ref": "06.03",
     "milestone": "06 · Microsite & Career Hub Page",
     "activity": "Microsite build: candidate-facing HDFC Career Hub portal with self-enrolment ( Registration / application flow: 5-step application form, mobile OTP login, consent, declaration, eligibility checks and confirmation journey (Aadhaar on hold pending Legal, DPDP))",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Avinash",
+    "partner_owner": "Sanjeev",
+    "actual": "Chandan / Ruchi",
     "hdfc_owner": "Nikita",
     "start": "2026-11-11",
     "end": "2026-11-30",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Microsite build: candidate-facing HDFC Career Hub portal with self-enrolment flow. Go-live milestone."
+    "remarks": "Microsite build: candidate-facing HDFC Career Hub portal with self-enrolment flow. Go-live milestone.\n[29 Nov] Awaiting Final Name approval confirgured on Dev server",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:52:37.711Z"
   },
   {
     "ref": "06.04",
     "milestone": "06 · Microsite & Career Hub Page",
     "activity": "Microsite content and pages",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Avinash",
+    "partner_owner": "Sanjeev / Saira",
+    "actual": "Ravi",
     "hdfc_owner": "Nikita",
     "start": "2026-11-11",
     "end": "2026-11-30",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Microsite content and pages. Copy to be approved by HDFC Corp Comm / COE before publish."
+    "remarks": "Microsite content and pages. Copy to be approved by HDFC Corp Comm / COE before publish.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:52:43.040Z"
   },
   {
     "ref": "06.05",
@@ -543,83 +563,95 @@
     "activity": "Programme Finder: career path + quiz → rank → advisor flow; quiz auto-populates application form",
     "niit_role": "Lead",
     "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Avinash",
+    "actual": "Chandan/Ruchi",
     "hdfc_owner": "Nikita",
     "start": "2026-11-11",
     "end": "2026-11-30",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Programme Finder: career path quiz → rank → advisor flow. Quiz output to auto-populate application form."
+    "remarks": "Programme Finder: career path quiz → rank → advisor flow. Quiz output to auto-populate application form.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:41:23.828Z"
   },
   {
     "ref": "06.06",
     "milestone": "06 · Microsite & Career Hub Page",
     "activity": "Location-wise vacancy visibility with activation / deactivation",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Avinash",
+    "partner_owner": "Sanjeev / VKS",
+    "actual": "Sukesh",
     "hdfc_owner": "Nikita",
     "start": "",
     "end": "",
-    "status": "On Hold",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Location-wise vacancy display with activation/deactivation. Requires vacancy data feed from HDFC TA COE."
+    "remarks": "Location-wise vacancy display with activation/deactivation. Requires vacancy data feed from HDFC TA COE.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:42:05.848Z"
   },
   {
     "ref": "06.07",
     "milestone": "06 · Microsite & Career Hub Page",
     "activity": "Microsite videos: animated JD per role (animated, not live shoot) and animated explainer videos × 3 modes",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Avinash",
+    "partner_owner": "Sachin",
+    "actual": "Nidhi",
     "hdfc_owner": "Nikita",
     "start": "2026-10-30",
     "end": "2026-11-30",
-    "status": "On Hold",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Microsite videos: animated JD per role + 3 animated explainer videos per mode. Scripts and storyboards require HDFC approval."
+    "remarks": "Microsite videos: animated JD per role + 3 animated explainer videos per mode. Scripts and storyboards require HDFC approval.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:42:29.100Z"
   },
   {
     "ref": "06.08",
     "milestone": "06 · Microsite & Career Hub Page",
     "activity": "Develop Career Hub page on HDFC Careers Portal; publish Careers page refresh and Career Hub microsite content",
     "niit_role": "Support",
-    "partner_owner": "Nikta",
+    "partner_owner": "Nikita",
     "actual": "",
     "hdfc_owner": "Nikita",
     "start": "",
     "end": "",
     "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Career Hub page on HDFC Careers Portal. DEI copy to be approved before publish. NIIT in Support role."
+    "remarks": "Career Hub page on HDFC Careers Portal. DEI copy to be approved before publish. NIIT in Support role.",
+    "author": "Saira B Khan",
+    "updatedAt": "2026-11-29T11:55:29.501Z"
   },
   {
     "ref": "06.09",
     "milestone": "06 · Microsite & Career Hub Page",
     "activity": "Integrate microsite with LMS / registration environment",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Avinash",
+    "partner_owner": "Sanjeev",
+    "actual": "Sukesh",
     "hdfc_owner": "Nikita",
     "start": "2026-10-20",
     "end": "2026-11-30",
-    "status": "In Progress",
-    "actual_completion": "",
-    "remarks": "Microsite-LMS/registration integration. Dependency: both microsite (06.03) and LMS (05.03) in UAT."
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
+    "remarks": "Microsite-LMS/registration integration. Dependency: both microsite (06.03) and LMS (05.03) in UAT.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:43:03.996Z"
   },
   {
     "ref": "06.10",
     "milestone": "06 · Microsite & Career Hub Page",
     "activity": "Incorporate HDFC feedback on microsite UI: home, track pages, apply / registration page, bank eligibility declarations, enrolment process, cut-offs",
     "niit_role": "Lead",
-    "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Avinash",
+    "partner_owner": "Sanjeev / Saira",
+    "actual": "Chandan/Ruchi",
     "hdfc_owner": "Nikita",
     "start": "2026-11-20",
     "end": "2026-11-30",
-    "status": "Not Started",
-    "actual_completion": "",
-    "remarks": "HDFC feedback incorporation on microsite UI. Iteration rounds post UAT — home, track pages, apply, eligibility, enrolment."
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
+    "remarks": "HDFC feedback incorporation on microsite UI. Iteration rounds post UAT — home, track pages, apply, eligibility, enrolment.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:43:54.638Z"
   },
   {
     "ref": "06.11",
@@ -627,13 +659,15 @@
     "activity": "Microsite testing: cross-device (mobile) / browser, responsive, accessibility and performance testing, and UAT of application journey",
     "niit_role": "Support",
     "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Avinash",
+    "actual": "Sukesh / Ruchi / Chandan",
     "hdfc_owner": "Nikita",
     "start": "2026-11-20",
     "end": "2026-11-30",
-    "status": "In Progress",
+    "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Microsite testing: cross-device/browser, responsive, accessibility, performance + UAT of application journey. NIIT in Support."
+    "remarks": "Microsite testing: cross-device/browser, responsive, accessibility, performance + UAT of application journey. NIIT in Support.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:44:11.259Z"
   },
   {
     "ref": "06.12",
@@ -641,13 +675,15 @@
     "activity": "Coordinate UAT defect fixes, final deployment, domain checks and go-live microsite publishing",
     "niit_role": "Support",
     "partner_owner": "Sanjeev / VKS/Saira",
-    "actual": "Avinash",
+    "actual": "Sukesh / Ruchi /Chandan",
     "hdfc_owner": "Nikita",
     "start": "2026-11-30",
     "end": "2026-12-10",
     "status": "Not Started",
     "actual_completion": "",
-    "remarks": "UAT defect fixes, final deployment, domain checks and go-live publishing. NIIT in Support; HDFC IT to own domain."
+    "remarks": "UAT defect fixes, final deployment, domain checks and go-live publishing. NIIT in Support; HDFC IT to own domain.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:44:25.729Z"
   },
   {
     "ref": "07.01",
@@ -711,13 +747,15 @@
     "activity": "Apply approved HDFC Bank Career Hub brand guidelines across microsite, LMS, learner communications, certificates, campaign assets and collateral",
     "niit_role": "Lead",
     "partner_owner": "Sanjeev/Saira",
-    "actual": "Avinash / Ravi",
+    "actual": "Chandan",
     "hdfc_owner": "Myra",
     "start": "2026-12-01",
     "end": "2026-12-20",
-    "status": "Not Started",
-    "actual_completion": "",
-    "remarks": "Brand guidelines to be applied across microsite, LMS, comms, certificates, collateral. Ongoing post brand approval."
+    "status": "Completed",
+    "actual_completion": "2026-11-29",
+    "remarks": "Brand guidelines to be applied across microsite, LMS, comms, certificates, collateral. Ongoing post brand approval.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:45:27.985Z"
   },
   {
     "ref": "07.06",
@@ -855,9 +893,11 @@
     "hdfc_owner": "Sabnam",
     "start": "2026-12-15",
     "end": "2026-12-20",
-    "status": "Ongoing",
+    "status": "Not Started",
     "actual_completion": "",
-    "remarks": "LMS access configuration and learning journey allocation per batch. Mandatory compliance modules activated on Day 1. Ongoing per batch launch."
+    "remarks": "LMS access configuration and learning journey allocation per batch. Mandatory compliance modules activated on Day 1. Ongoing per batch launch.",
+    "author": "Saira B Khan",
+    "updatedAt": "2026-11-29T11:55:27.259Z"
   },
   {
     "ref": "08.02",
@@ -869,9 +909,11 @@
     "hdfc_owner": "Sabnam",
     "start": "2026-12-15",
     "end": "2026-12-20",
-    "status": "Ongoing",
+    "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Attendance and engagement tracking: daily capture and reconciliation across modes. Daily report to COE. Recurring post batch launch."
+    "remarks": "Attendance and engagement tracking: daily capture and reconciliation across modes. Daily report to COE. Recurring post batch launch.",
+    "author": "Saira B Khan",
+    "updatedAt": "2026-11-29T11:55:27.797Z"
   },
   {
     "ref": "08.03",
@@ -883,9 +925,11 @@
     "hdfc_owner": "Sabnam",
     "start": "2026-12-15",
     "end": "2026-12-20",
-    "status": "Ongoing",
+    "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Learner helpdesk: chatbot, query portal per mode for access, content, assessment, schedule and certification issues."
+    "remarks": "Learner helpdesk: chatbot, query portal per mode for access, content, assessment, schedule and certification issues.",
+    "author": "Saira B Khan",
+    "updatedAt": "2026-11-29T11:55:28.364Z"
   },
   {
     "ref": "08.04",
@@ -897,9 +941,11 @@
     "hdfc_owner": "Sabnam",
     "start": "2026-12-15",
     "end": "2026-12-20",
-    "status": "Ongoing",
+    "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Intern/learner guidebooks, FAQs and programme participation guidance. To be ready before first batch launch."
+    "remarks": "Intern/learner guidebooks, FAQs and programme participation guidance. To be ready before first batch launch.",
+    "author": "Saira B Khan",
+    "updatedAt": "2026-11-29T11:55:28.906Z"
   },
   {
     "ref": "09.01",
@@ -925,9 +971,11 @@
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-15",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Weekly leadership update (Mon call) + alternate-day WhatsApp (max 5 bullets). Cadence to start post kick-off."
+    "remarks": "End-to-end internship journey config: eligible list → profile creation → joining → goals → tracking → assessment → completion. Dependency: internship structure (09.01) and eligible list (09.03).",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:47:21.944Z"
   },
   {
     "ref": "09.03",
@@ -939,9 +987,11 @@
     "hdfc_owner": "Nikita",
     "start": "",
     "end": "",
-    "status": "On Hold",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Eligible list intake, profile creation/update, intern-programme-manager mapping, joining and learning access. Per batch/cycle."
+    "remarks": "Eligible list intake, profile creation/update, intern-programme-manager mapping, joining and learning access. Per batch/cycle.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:49:52.642Z"
   },
   {
     "ref": "09.04",
@@ -953,9 +1003,11 @@
     "hdfc_owner": "Nikita",
     "start": "",
     "end": "",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Branch internship: location-wise setup, cluster head access, uploadable manager list. NIIT in Support."
+    "remarks": "Branch internship: location-wise setup, cluster head access, uploadable manager list. NIIT in Support.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:50:02.117Z"
   },
   {
     "ref": "09.05",
@@ -967,9 +1019,11 @@
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-15",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Internship app: OTP login, automated WhatsApp notifications (DOJ, letter, reminders, triggers). Intern details and joining instructions."
+    "remarks": "Internship app: OTP login, automated WhatsApp notifications (DOJ, letter, reminders, triggers). Intern details and joining instructions.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:50:06.969Z"
   },
   {
     "ref": "09.06",
@@ -981,9 +1035,11 @@
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-15",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Mentor assignment pairing algorithm: geography, function, seniority. Auto-mapping + skip-level fallback. Mentor portal to be configured."
+    "remarks": "Mentor assignment pairing algorithm: geography, function, seniority. Auto-mapping + skip-level fallback. Mentor portal to be configured.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:49:40.192Z"
   },
   {
     "ref": "09.07",
@@ -995,9 +1051,11 @@
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-15",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Internship app: geo-tagging, attendance, holiday logic, regularisation with T+4 auto-approval. Testing required across Android and iOS."
+    "remarks": "Internship app: geo-tagging, attendance, holiday logic, regularisation with T+4 auto-approval. Testing required across Android and iOS.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:49:35.319Z"
   },
   {
     "ref": "09.08",
@@ -1009,9 +1067,11 @@
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-15",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Intern module: goal setting (T+7), monthly + final feedback, certificate + stipend status. 360° feedback at Week 4 and end of internship."
+    "remarks": "Intern module: goal setting (T+7), monthly + final feedback, certificate + stipend status. 360° feedback at Week 4 and end of internship.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:50:31.909Z"
   },
   {
     "ref": "09.09",
@@ -1023,9 +1083,11 @@
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-15",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Mentor module: daily attendance, 3–5 measurable goals approved by business SPOCs, hireability decision workflow."
+    "remarks": "Mentor module: daily attendance, 3–5 measurable goals approved by business SPOCs, hireability decision workflow.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:52:48.072Z"
   },
   {
     "ref": "09.10",
@@ -1037,9 +1099,11 @@
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-15",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Stipend module: auto-calculation, 1 paid leave/month, partner disbursement and invoice generation."
+    "remarks": "Stipend module: auto-calculation, 1 paid leave/month, partner disbursement and invoice generation.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:48:34.659Z"
   },
   {
     "ref": "09.11",
@@ -1051,9 +1115,11 @@
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-15",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Intern performance tracking: engagement, learning completion, assessments, goal progress, manager ratings. Weekly dashboard to COE."
+    "remarks": "Intern performance tracking: engagement, learning completion, assessments, goal progress, manager ratings. Weekly dashboard to COE.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:51:00.950Z"
   },
   {
     "ref": "09.12",
@@ -1065,9 +1131,11 @@
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-15",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Internship completion: criteria check, final evaluation, certificate auto-generation (≥75% attendance + goals + conduct). Per batch."
+    "remarks": "Internship completion: criteria check, final evaluation, certificate auto-generation (≥75% attendance + goals + conduct). Per batch.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:50:54.641Z"
   },
   {
     "ref": "09.13",
@@ -1079,9 +1147,11 @@
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-15",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Internship app: DPDP compliant, full audit trail, LMS integration and API-ready. Legal review by NIIT compliance team required."
+    "remarks": "Internship app: DPDP compliant, full audit trail, LMS integration and API-ready. Legal review by NIIT compliance team required.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:47:55.867Z"
   },
   {
     "ref": "09.14",
@@ -1093,9 +1163,11 @@
     "hdfc_owner": "Nikita",
     "start": "2026-11-15",
     "end": "2026-12-15",
-    "status": "Not Started",
+    "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Full UAT and defect closure of internship automation. HDFC COE UAT sign-off required before go-live."
+    "remarks": "Full UAT and defect closure of internship automation. HDFC COE UAT sign-off required before go-live.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T14:50:44.351Z"
   },
   {
     "ref": "10.01",
@@ -1235,7 +1307,9 @@
     "end": "2027-01-15",
     "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Week 1 MIS to HDFC leadership — Day 7 post-launch. Launch/batch MIS, funnel metrics, NPS, governance dashboards."
+    "remarks": "Week 1 MIS to HDFC leadership — Day 7 post-launch. Launch/batch MIS, funnel metrics, NPS, governance dashboards.",
+    "author": "Saira B Khan",
+    "updatedAt": "2026-11-29T11:55:42.585Z"
   },
   {
     "ref": "10.11",
@@ -1263,7 +1337,9 @@
     "end": "2027-01-15",
     "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Corrective actions and continuous enhancements post-launch. Ongoing. Priority items to be flagged in weekly governance call."
+    "remarks": "Final approvals, spokesperson prep and dry run with launch partner, covering all launch assets. NIIT to lead.",
+    "author": "Saira B Khan",
+    "updatedAt": "2026-11-29T11:55:31.134Z"
   },
   {
     "ref": "10.13",
@@ -1277,7 +1353,9 @@
     "end": "2027-01-15",
     "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Corrective actions and continuous enhancements post-launch. Ongoing. Priority items to be flagged in weekly governance call."
+    "remarks": "Launch event logistics: event flow, leadership invitations, scripts and collateral. NIIT to coordinate with HDFC Corp Comm.",
+    "author": "Saira B Khan",
+    "updatedAt": "2026-11-29T11:55:31.671Z"
   },
   {
     "ref": "10.14",
@@ -1291,6 +1369,8 @@
     "end": "2027-01-15",
     "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Corrective actions and continuous enhancements post-launch. Ongoing. Priority items to be flagged in weekly governance call."
+    "remarks": "Launch comms and PR execution: press release/note, newspaper ad, social/LinkedIn push. HDFC Corp Comm approval required.",
+    "author": "Saira B Khan",
+    "updatedAt": "2026-11-29T11:55:32.223Z"
   }
 ]

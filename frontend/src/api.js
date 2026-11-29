@@ -238,34 +238,91 @@ export const api = {
           const json = await res.json();
           return json.data;
         }
+        if (res.status === 400 || res.status === 409) {
+          const json = await res.json();
+          const error = new Error(json.error || 'Could not update deliverable');
+          error.status = res.status;
+          throw error;
+        }
       }
     } catch (e) {
+      if (e.status === 400 || e.status === 409) throw e;
       console.info('Backend unreachable, saving update locally.');
     }
-
-    enqueuePendingOp({ type: 'update', ref, updates, author });
 
     const items = getLocalData();
     const index = items.findIndex(i => i.ref === ref);
     if (index !== -1) {
       const oldItem = items[index];
+      const nextRef = updates.ref === undefined ? oldItem.ref : String(updates.ref).trim();
+      if (!nextRef) throw new Error('Deliverable reference is required');
+      if (items.some((item, itemIndex) => itemIndex !== index && item.ref === nextRef)) {
+        throw new Error(`Item with ref "${nextRef}" already exists`);
+      }
+      const localUpdates = updates.ref === undefined ? updates : { ...updates, ref: nextRef };
+      enqueuePendingOp({ type: 'update', ref, updates: localUpdates, author });
       const updated = {
         ...oldItem,
-        ...updates,
+        ...localUpdates,
+        ref: nextRef,
         updatedAt: new Date().toISOString()
       };
-      if (updates.status === 'Completed' && !updated.actual_completion) {
+      if (localUpdates.status === 'Completed' && !updated.actual_completion) {
         updated.actual_completion = new Date().toISOString().split('T')[0];
+      } else if (localUpdates.status && localUpdates.status !== 'Completed') {
+        updated.actual_completion = '';
       }
       items[index] = updated;
       saveLocalData(items);
 
+      if (nextRef !== oldItem.ref) {
+        try {
+          const logs = getLocalLogs().map(log =>
+            log.ref === oldItem.ref ? { ...log, ref: nextRef } : log
+          );
+          localStorage.setItem(LOCAL_LOGS_KEY, JSON.stringify(logs));
+        } catch (e) {
+          console.warn('Could not migrate local activity history:', e);
+        }
+      }
+
       // Record local logs for each changed property
-      const authorName = updates.partner_owner || oldItem.partner_owner || author;
+      const authorName = localUpdates.partner_owner || oldItem.partner_owner || author;
       let recordedChange = false;
 
+      if (nextRef !== oldItem.ref) {
+        saveLocalLog({
+          id: `log-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+          ref: nextRef,
+          milestone: updated.milestone,
+          activity: updated.activity,
+          author: authorName,
+          field: 'ref',
+          oldValue: oldItem.ref,
+          newValue: nextRef,
+          timestamp: new Date().toISOString(),
+          action: 'ref_changed'
+        });
+        recordedChange = true;
+      }
+      if (localUpdates.activity !== undefined && localUpdates.activity !== oldItem.activity) {
+        saveLocalLog({
+          id: `log-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+          ref: nextRef,
+          milestone: updated.milestone,
+          activity: updated.activity,
+          author: authorName,
+          field: 'title',
+          oldValue: oldItem.activity || '',
+          newValue: updated.activity,
+          timestamp: new Date().toISOString(),
+          action: 'title_changed'
+        });
+        recordedChange = true;
+      }
+
       // 1. Status Change
-      if (updates.status && updates.status !== oldItem.status) {
+      if (localUpdates.status && localUpdates.status !== oldItem.status) {
         saveLocalLog({
           id: `log-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
           ref: updated.ref,
@@ -274,16 +331,16 @@ export const api = {
           author: authorName,
           field: 'status',
           oldValue: oldItem.status || 'Not Started',
-          newValue: updates.status,
-          remarks: updates.remarks || updated.remarks || '',
+          newValue: localUpdates.status,
+          remarks: localUpdates.remarks || updated.remarks || '',
           timestamp: new Date().toISOString(),
-          action: updates.status === 'Completed' ? 'completed' : 'status_change'
+          action: localUpdates.status === 'Completed' ? 'completed' : 'status_change'
         });
         recordedChange = true;
       }
 
       // 2. Remarks Update
-      if (updates.remarks !== undefined && updates.remarks !== (oldItem.remarks || '')) {
+      if (localUpdates.remarks !== undefined && localUpdates.remarks !== (oldItem.remarks || '')) {
         saveLocalLog({
           id: `log-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
           ref: updated.ref,
@@ -292,8 +349,8 @@ export const api = {
           author: authorName,
           field: 'remarks',
           oldValue: (oldItem.remarks || '').substring(0, 50),
-          newValue: updates.remarks.substring(0, 50),
-          remarks: updates.remarks,
+          newValue: localUpdates.remarks.substring(0, 50),
+          remarks: localUpdates.remarks,
           timestamp: new Date().toISOString(),
           action: 'remark_added'
         });
@@ -301,7 +358,7 @@ export const api = {
       }
 
       // 3. Owner Reassignment
-      if (updates.partner_owner !== undefined && updates.partner_owner !== (oldItem.partner_owner || '')) {
+      if (localUpdates.partner_owner !== undefined && localUpdates.partner_owner !== (oldItem.partner_owner || '')) {
         saveLocalLog({
           id: `log-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
           ref: updated.ref,
@@ -310,8 +367,8 @@ export const api = {
           author: authorName,
           field: 'owner',
           oldValue: oldItem.partner_owner || 'Unassigned',
-          newValue: updates.partner_owner,
-          remarks: updates.remarks || '',
+          newValue: localUpdates.partner_owner,
+          remarks: localUpdates.remarks || '',
           timestamp: new Date().toISOString(),
           action: 'owner_changed'
         });
@@ -319,7 +376,7 @@ export const api = {
       }
 
       // 4. Timeline Change
-      if ((updates.start && updates.start !== oldItem.start) || (updates.end && updates.end !== oldItem.end)) {
+      if ((localUpdates.start !== undefined && localUpdates.start !== oldItem.start) || (localUpdates.end !== undefined && localUpdates.end !== oldItem.end)) {
         saveLocalLog({
           id: `log-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
           ref: updated.ref,
@@ -329,7 +386,7 @@ export const api = {
           field: 'timeline',
           oldValue: `${oldItem.start || ''} to ${oldItem.end || ''}`,
           newValue: `${updated.start || ''} to ${updated.end || ''}`,
-          remarks: updates.remarks || '',
+          remarks: localUpdates.remarks || '',
           timestamp: new Date().toISOString(),
           action: 'timeline_changed'
         });

@@ -12,6 +12,22 @@ export const STATUS_WEIGHTS = {
   'Not Started': 0.0     // 0%
 };
 
+export function getMilestoneDisplayNameMap(milestones = []) {
+  const orderedMilestones = [...new Set(milestones.filter(Boolean))].sort((a, b) => {
+    const numberA = Number(a.match(/^\s*(\d+)\s*[·.)-]/)?.[1] || Number.MAX_SAFE_INTEGER);
+    const numberB = Number(b.match(/^\s*(\d+)\s*[·.)-]/)?.[1] || Number.MAX_SAFE_INTEGER);
+    return numberA - numberB || a.localeCompare(b);
+  });
+
+  return new Map(orderedMilestones.map((milestone, index) => {
+    const match = milestone.match(/^(\s*)\d+(\s*[·.)-]\s*)(.*)$/);
+    const displayName = match
+      ? `${match[1]}${String(index + 1).padStart(2, '0')}${match[2]}${match[3]}`
+      : milestone;
+    return [milestone, displayName];
+  }));
+}
+
 export function calculateProgress(items = []) {
   if (!items || items.length === 0) return 0;
   const totalScore = items.reduce((acc, item) => {

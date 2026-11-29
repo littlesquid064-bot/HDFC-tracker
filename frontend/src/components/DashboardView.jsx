@@ -1,6 +1,6 @@
 import React from 'react';
 import SummaryCards from './SummaryCards';
-import { STATUS_WEIGHTS } from '../sheetMapping';
+import { STATUS_WEIGHTS, getMilestoneDisplayNameMap } from '../sheetMapping';
 import { 
   ArrowRight, 
   History, 
@@ -53,7 +53,8 @@ export default function DashboardView({
     else milestonesMap[m].notStarted++;
   });
 
-  const milestoneList = Object.values(milestonesMap).slice(0, 6);
+  const milestoneList = Object.values(milestonesMap);
+  const milestoneDisplayNames = getMilestoneDisplayNameMap(milestoneList.map(m => m.name));
 
   // Lead vs Support Role count
   const leadCount = items.filter(i => i.niit_role === 'Lead').length;
@@ -179,7 +180,7 @@ export default function DashboardView({
                     title="Click to view deliverables for this milestone"
                   >
                     <div className="dashboard-milestone-info">
-                      <span className="dashboard-milestone-name">{m.name}</span>
+                      <span className="dashboard-milestone-name">{milestoneDisplayNames.get(m.name) || m.name}</span>
                       <div className="dashboard-milestone-meta">
                         <span>{m.completed}/{m.total} completed</span>
                         <span>&bull;</span>
@@ -188,7 +189,7 @@ export default function DashboardView({
                     </div>
                     <div className="dashboard-milestone-pct-wrap">
                       <span className="dashboard-milestone-pct">{pct}%</span>
-                      <div className="progress-track" style={{ width: '80px', height: '6px', margin: 0 }}>
+                      <div className="progress-track" style={{ width: '100%', minWidth: 0, height: '6px', margin: 0 }}>
                         <div 
                           className="progress-fill" 
                           style={{ 
