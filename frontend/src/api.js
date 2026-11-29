@@ -10,6 +10,85 @@ const HEALTH_URL = import.meta.env.VITE_API_URL
 
 const LOCAL_STORAGE_KEY = 'hdfc_career_hub_tracker_data';
 const LOCAL_LOGS_KEY = 'hdfc_career_hub_tracker_logs';
+const PENDING_OPS_KEY = 'hdfc_pending_ops';
+
+function getPendingOps() {
+  try {
+    const raw = localStorage.getItem(PENDING_OPS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function savePendingOps(ops) {
+  try {
+    if (ops.length === 0) localStorage.removeItem(PENDING_OPS_KEY);
+    else localStorage.setItem(PENDING_OPS_KEY, JSON.stringify(ops));
+  } catch (e) {
+    console.warn('LocalStorage pending ops error:', e);
+  }
+}
+
+function enqueuePendingOp(op) {
+  const ops = getPendingOps();
+  if (op.type === 'import') {
+    // An import supersedes earlier queued ops
+    savePendingOps([op]);
+    return;
+  }
+  ops.push(op);
+  savePendingOps(ops);
+}
+
+async function flushPendingOps() {
+  const ops = getPendingOps();
+  if (ops.length === 0) return true;
+
+  const remaining = [];
+  for (let i = 0; i < ops.length; i++) {
+    const op = ops[i];
+    try {
+      let res;
+      if (op.type === 'update') {
+        res = await fetch(`${API_BASE}/${encodeURIComponent(op.ref)}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...op.updates, author: op.author }),
+        });
+      } else if (op.type === 'create') {
+        res = await fetch(API_BASE, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...op.item, author: op.author }),
+        });
+      } else if (op.type === 'delete') {
+        res = await fetch(`${API_BASE}/${encodeURIComponent(op.ref)}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ author: op.author }),
+        });
+      } else if (op.type === 'import') {
+        res = await fetch(`${API_BASE}/import`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: op.items }),
+        });
+      }
+
+      if (!res || (!res.ok && res.status !== 404)) {
+        remaining.push(...ops.slice(i));
+        break;
+      }
+    } catch (e) {
+      remaining.push(...ops.slice(i));
+      break;
+    }
+  }
+
+  savePendingOps(remaining);
+  return remaining.length === 0;
+}
 
 function getLocalData() {
   try {
@@ -83,11 +162,14 @@ export const api = {
     if (params.filterPreset) query.append('filterPreset', params.filterPreset);
 
     try {
-      const res = await fetch(`${API_BASE}?${query.toString()}`);
-      if (res.ok) {
-        const json = await res.json();
-        saveLocalData(json.data);
-        return { data: json.data, source: 'backend' };
+      const flushed = await flushPendingOps();
+      if (flushed) {
+        const res = await fetch(`${API_BASE}?${query.toString()}`);
+        if (res.ok) {
+          const json = await res.json();
+          saveLocalData(json.data);
+          return { data: json.data, source: 'backend' };
+        }
       }
     } catch (e) {
       console.info('Backend unreachable, using local storage state.');
@@ -143,19 +225,25 @@ export const api = {
   },
 
   async updateItem(ref, updates, author = 'Team Member') {
+    let flushed = false;
     try {
-      const res = await fetch(`${API_BASE}/${encodeURIComponent(ref)}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...updates, author }),
-      });
-      if (res.ok) {
-        const json = await res.json();
-        return json.data;
+      flushed = await flushPendingOps();
+      if (flushed) {
+        const res = await fetch(`${API_BASE}/${encodeURIComponent(ref)}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...updates, author }),
+        });
+        if (res.ok) {
+          const json = await res.json();
+          return json.data;
+        }
       }
     } catch (e) {
       console.info('Backend unreachable, saving update locally.');
     }
+
+    enqueuePendingOp({ type: 'update', ref, updates, author });
 
     const items = getLocalData();
     const index = items.findIndex(i => i.ref === ref);
@@ -272,14 +360,17 @@ export const api = {
 
   async createItem(item, author = 'Team Member') {
     try {
-      const res = await fetch(API_BASE, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...item, author }),
-      });
-      if (res.ok) {
-        const json = await res.json();
-        return json.data;
+      const flushed = await flushPendingOps();
+      if (flushed) {
+        const res = await fetch(API_BASE, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...item, author }),
+        });
+        if (res.ok) {
+          const json = await res.json();
+          return json.data;
+        }
       }
     } catch (e) {}
 
@@ -289,6 +380,7 @@ export const api = {
       ref: item.ref || `GEN.${String(items.length + 1).padStart(2, '0')}`,
       updatedAt: new Date().toISOString()
     };
+    enqueuePendingOp({ type: 'create', item: newItem, author });
     items.unshift(newItem);
     saveLocalData(items);
 
@@ -311,14 +403,18 @@ export const api = {
 
   async deleteItem(ref, author = 'Team Member') {
     try {
-      const res = await fetch(`${API_BASE}/${encodeURIComponent(ref)}`, {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ author })
-      });
-      if (res.ok) return true;
+      const flushed = await flushPendingOps();
+      if (flushed) {
+        const res = await fetch(`${API_BASE}/${encodeURIComponent(ref)}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ author })
+        });
+        if (res.ok) return true;
+      }
     } catch (e) {}
 
+    enqueuePendingOp({ type: 'delete', ref, author });
     let items = getLocalData();
     items = items.filter(i => i.ref !== ref);
     saveLocalData(items);
@@ -334,13 +430,17 @@ export const api = {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ items }),
       });
-      return res.ok;
-    } catch (e) {
-      return true; // backend unreachable: data is saved locally
-    }
+      if (res.ok) {
+        savePendingOps([]);
+        return true;
+      }
+    } catch (e) {}
+    enqueuePendingOp({ type: 'import', items });
+    return true; // backend unreachable: queued to sync when online
   },
 
   async resetToSeed() {
+    savePendingOps([]);
     try {
       const res = await fetch(`${API_BASE}/reset`, { method: 'POST' });
       if (res.ok) {

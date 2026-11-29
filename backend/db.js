@@ -26,7 +26,7 @@ class DataStore {
     }
     try {
       const { MongoClient } = require('mongodb');
-      const client = new MongoClient(MONGODB_URI, { serverSelectionTimeoutMS: 5000 });
+      const client = new MongoClient(MONGODB_URI, { serverSelectionTimeoutMS: 15000 });
       await client.connect();
       mongoDb = client.db(); // database name comes from the URI (hdfc-tracker)
 
@@ -35,14 +35,6 @@ class DataStore {
         this.items = items.map(({ _id, order, ...rest }) => rest);
         const logs = await mongoDb.collection('activity_logs').find({}).sort({ order: 1 }).toArray();
         this.activityLogs = logs.map(({ _id, order, ...rest }) => rest);
-
-        // If existing MongoDB items are from the older 58-item seed or lack sub-owner/HDFC owner:
-        const hasOwners = this.items.some(i => i.actual || i.hdfc_owner);
-        if (!hasOwners || this.items.length < 90) {
-          console.log(`Syncing ${this.items.length} existing MongoDB items with updated 92 deliverables and owners...`);
-          this.initFromFiles();
-          await this.save();
-        }
       } else {
         // First run: migrate existing local data (store.json / activity_log.json), else seed.json
         this.initFromFiles();
