@@ -2,10 +2,12 @@
   "name": "Deliverables Table",
   "customColumns": [],
   "columnOrder": [
-    "ref",
     "role",
+    "ref",
     "activity",
     "owner",
+    "actual",
+    "hdfc_owner",
     "timeline",
     "status",
     "remarks",

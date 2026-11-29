@@ -8,6 +8,12 @@ const LOGS_FILE = path.join(__dirname, 'data', 'activity_log.json');
 const MONGODB_URI = process.env.MONGODB_URI;
 let mongoDb = null; // set in init() when MONGODB_URI is configured
 
+// ─────────────────────────────────────────────────────────
+// Timing constants
+// ─────────────────────────────────────────────────────────
+const RECONNECT_INTERVAL_MS = 20 * 60 * 1000; // 20 minutes: flush local → MongoDB
+const PULL_SYNC_INTERVAL_MS  =  5 * 60 * 1000; // 5 minutes:  pull MongoDB → local JSON
+
 class DataStore {
   constructor() {
     this.items = [];
@@ -16,60 +22,173 @@ class DataStore {
     this.isPersisting = true;
     this.useDb = !!MONGODB_URI;
     this.writeChain = Promise.resolve();
+    this._reconnectTimer = null;
+    this._pullSyncTimer  = null;
   }
 
+  // ─────────────────────────────────────────────────────────
   // Must be awaited once before the server starts listening.
+  // ─────────────────────────────────────────────────────────
   async init() {
     if (!this.useDb) {
       console.warn('MONGODB_URI not set: using local JSON files (data is lost on ephemeral hosts).');
       return this.initFromFiles();
     }
+
+    const connected = await this._connectMongo();
+    if (connected) {
+      await this._loadFromMongo();
+      this._startPullSyncTimer();   // ← 5-min pull loop starts once connected
+    } else {
+      // MongoDB unreachable at startup — work from local files and retry in 20 min
+      this.useDb = false;
+      this.initFromFiles();
+      this._startReconnectTimer();  // ← will flush & switch over when MongoDB is back
+    }
+  }
+
+  // ─────────────────────────────────────────────────────────
+  // Internal: open (or re-open) a MongoDB connection.
+  // Returns true on success, false on failure.
+  // ─────────────────────────────────────────────────────────
+  async _connectMongo() {
     try {
       const { MongoClient } = require('mongodb');
       const client = new MongoClient(MONGODB_URI, { serverSelectionTimeoutMS: 15000 });
       await client.connect();
-      mongoDb = client.db(); // database name comes from the URI (hdfc-tracker)
+      mongoDb = client.db();
+      console.log('[DB] Connected to MongoDB successfully.');
+      return true;
+    } catch (err) {
+      console.warn('[DB] MongoDB connection failed:', err.message);
+      mongoDb = null;
+      return false;
+    }
+  }
 
-      const items = await mongoDb.collection('items').find({}).sort({ order: 1 }).toArray();
-      if (items.length > 0) {
-        this.items = items.map(({ _id, order, ...rest }) => rest);
-        const logs = await mongoDb.collection('activity_logs').find({}).sort({ order: 1 }).toArray();
-        this.activityLogs = logs.map(({ _id, order, ...rest }) => rest);
+  // ─────────────────────────────────────────────────────────
+  // Internal: read items + logs + tableConfig from MongoDB
+  // into memory and persist a fresh local backup.
+  // ─────────────────────────────────────────────────────────
+  async _loadFromMongo() {
+    const items = await mongoDb.collection('items').find({}).sort({ order: 1 }).toArray();
+    if (items.length > 0) {
+      this.items = items.map(({ _id, order, ...rest }) => rest);
+      const logs = await mongoDb.collection('activity_logs').find({}).sort({ order: 1 }).toArray();
+      this.activityLogs = logs.map(({ _id, order, ...rest }) => rest);
+    } else {
+      // First run: seed MongoDB from local files
+      this.initFromFiles();
+      this.useDb = true;
+      await this.save();
+      await this.saveLogs();
+      console.log(`[DB] Migrated ${this.items.length} items + ${this.activityLogs.length} logs → MongoDB`);
+    }
+    console.log(`[DB] Loaded ${this.items.length} items from MongoDB`);
+
+    // Mirror to local JSON so offline fallback is always fresh
+    this._writeLocalFiles();
+
+    // Table config
+    try {
+      const tableDoc = await mongoDb.collection('tables').findOne({ _id: 'deliverables' });
+      if (tableDoc) {
+        this.tableConfig = {
+          name: tableDoc.name || 'Deliverables Table',
+          customColumns: tableDoc.customColumns || [],
+          columnOrder: tableDoc.columnOrder || []
+        };
+        console.log(`[DB] Table config loaded (${this.tableConfig.customColumns.length} custom columns)`);
       } else {
-        // First run: migrate existing local data (store.json / activity_log.json), else seed.json
-        this.initFromFiles();
-        this.useDb = true;
-        await this.save();
-        await this.saveLogs();
-        console.log(`Migrated ${this.items.length} items and ${this.activityLogs.length} log entries to MongoDB`);
-      }
-      console.log(`Loaded ${this.items.length} items from MongoDB`);
-
-      // Load table configuration / custom columns from MongoDB "tables" collection
-      try {
-        const tableDoc = await mongoDb.collection('tables').findOne({ _id: 'deliverables' });
-        if (tableDoc) {
-          this.tableConfig = {
-            name: tableDoc.name || 'Deliverables Table',
-            customColumns: tableDoc.customColumns || [],
-            columnOrder: tableDoc.columnOrder || []
-          };
-          console.log(`Loaded table configuration from MongoDB (${this.tableConfig.customColumns.length} custom columns)`);
-        } else {
-          this.tableConfig = {
-            name: 'Deliverables Table',
-            customColumns: [],
-            columnOrder: ['ref', 'role', 'activity', 'owner', 'actual', 'hdfc_owner', 'timeline', 'status', 'remarks', 'actions']
-          };
-        }
-      } catch (err) {
-        console.warn('Could not load table configuration from MongoDB:', err.message);
+        this.tableConfig = {
+          name: 'Deliverables Table',
+          customColumns: [],
+          columnOrder: ['ref', 'role', 'activity', 'owner', 'actual', 'hdfc_owner', 'timeline', 'status', 'remarks', 'actions']
+        };
       }
     } catch (err) {
-      console.warn('MongoDB connection failed, falling back to local JSON files:', err.message);
-      this.useDb = false;
-      this.initFromFiles();
+      console.warn('[DB] Could not load table config from MongoDB:', err.message);
     }
+  }
+
+  // ─────────────────────────────────────────────────────────
+  // Write in-memory state to local JSON files (backup copy).
+  // ─────────────────────────────────────────────────────────
+  _writeLocalFiles() {
+    try {
+      const dir = path.dirname(STORE_FILE);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(STORE_FILE, JSON.stringify(this.items, null, 2), 'utf8');
+      fs.writeFileSync(LOGS_FILE,  JSON.stringify(this.activityLogs.slice(0, 500), null, 2), 'utf8');
+      if (this.tableConfig) {
+        const tablesFile = path.join(__dirname, 'data', 'tables.json');
+        fs.writeFileSync(tablesFile, JSON.stringify(this.tableConfig, null, 2), 'utf8');
+      }
+    } catch (e) {
+      console.warn('[DB] Failed to write local backup files:', e.message);
+    }
+  }
+
+  // ─────────────────────────────────────────────────────────
+  // Reconnect timer: fired every 20 min while MongoDB is down.
+  // On success: flush all local changes to MongoDB then switch over.
+  // ─────────────────────────────────────────────────────────
+  _startReconnectTimer() {
+    if (this._reconnectTimer) return; // already running
+    console.log(`[DB] MongoDB offline — will retry connection every ${RECONNECT_INTERVAL_MS / 60000} minutes.`);
+    this._reconnectTimer = setInterval(async () => {
+      console.log('[DB] Attempting MongoDB reconnect...');
+      const ok = await this._connectMongo();
+      if (!ok) return;
+
+      // Flush local data accumulated while offline → MongoDB
+      this.useDb = true;
+      await this.save();
+      await this.saveLogs();
+      console.log('[DB] Flushed local data to MongoDB after reconnect.');
+
+      // Now pull authoritative state back (another instance may have written)
+      await this._loadFromMongo();
+
+      clearInterval(this._reconnectTimer);
+      this._reconnectTimer = null;
+      this._startPullSyncTimer();
+    }, RECONNECT_INTERVAL_MS);
+  }
+
+  // ─────────────────────────────────────────────────────────
+  // Pull-sync timer: every 5 min pull MongoDB → memory + local JSON.
+  // This keeps concurrency: if another backend instance or the Atlas
+  // UI changed data in MongoDB, those changes land here too.
+  // ─────────────────────────────────────────────────────────
+  _startPullSyncTimer() {
+    if (this._pullSyncTimer) return; // already running
+    console.log(`[DB] Starting 5-minute MongoDB pull-sync timer.`);
+    this._pullSyncTimer = setInterval(async () => {
+      if (!this.useDb || !mongoDb) return;
+      try {
+        const items = await mongoDb.collection('items').find({}).sort({ order: 1 }).toArray();
+        if (items.length > 0) {
+          this.items = items.map(({ _id, order, ...rest }) => rest);
+        }
+        const logs = await mongoDb.collection('activity_logs').find({}).sort({ order: 1 }).toArray();
+        if (logs.length > 0) {
+          this.activityLogs = logs.map(({ _id, order, ...rest }) => rest);
+        }
+        this._writeLocalFiles(); // keep backup fresh
+        console.log(`[DB] Pull-sync complete: ${this.items.length} items refreshed from MongoDB`);
+      } catch (err) {
+        console.warn('[DB] Pull-sync failed (MongoDB unreachable?):', err.message);
+        // If MongoDB dropped, switch to offline mode and start reconnect loop
+        if (err.message.includes('ECONNREFUSED') || err.message.includes('topology') || err.message.includes('timed out')) {
+          this.useDb = false;
+          mongoDb = null;
+          clearInterval(this._pullSyncTimer);
+          this._pullSyncTimer = null;
+          this._startReconnectTimer();
+        }
+      }
+    }, PULL_SYNC_INTERVAL_MS);
   }
 
   // Serialised write-through: upsert current docs (with order), delete the rest.

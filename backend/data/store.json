@@ -25,7 +25,9 @@
     "end": "2026-11-20",
     "status": "In Progress",
     "actual_completion": "",
-    "remarks": "Legal agreement to follow finalization of SoW. NIIT legal + HDFC legal review required."
+    "remarks": "Legal agreement to follow finalization of SoW. NIIT legal + HDFC legal review required.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T10:26:32.511Z"
   },
   {
     "ref": "01.03",
@@ -38,8 +40,10 @@
     "start": "2026-09-22",
     "end": "2026-10-23",
     "status": "Completed",
-    "actual_completion": "",
-    "remarks": "Core team being deployed. Solutionist: Neha Basandani. PM: Rashmi Gupta. Marketing SPOC: TBD"
+    "actual_completion": "2026-11-29",
+    "remarks": "Core team being deployed. Solutionist: Neha Basandani. PM: Rashmi Gupta. Marketing SPOC: TBD",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T09:58:18.397Z"
   },
   {
     "ref": "01.04",
@@ -235,7 +239,9 @@
     "end": "",
     "status": "Not Started",
     "actual_completion": "",
-    "remarks": "Assessment architecture and design doc. Dependency: competency framework (03.02). HDFC sign-off required before question bank build."
+    "remarks": "Assessment architecture and design doc. Dependency: competency framework (03.02). HDFC sign-off required before question bank build.",
+    "author": "Team Member",
+    "updatedAt": "2026-11-29T09:41:21.803Z"
   },
   {
     "ref": "04.02",
